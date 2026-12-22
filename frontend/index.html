@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <div class="logo"></div>
+            <span>AI Predictor</span>
+        </div>
+        <nav>
+            <a href="#dashboard" class="nav-link active"><i class="icon">📊</i> Dashboard</a>
+            <a href="#popular-stocks" class="nav-link"><i class="icon">⭐</i> Popular Stocks</a>
+            <a href="#tips" class="nav-link"><i class="icon">💡</i> Beginner Tips</a>
+            <a href="#watchlist" class="nav-link"><i class="icon">⭐</i> Watchlist</a>
+            <a href="#news" class="nav-link"><i class="icon">📰</i> News & Sentiment</a>
+            <a href="#glossary" class="nav-link"><i class="icon">📚</i> Glossary</a>
+        </nav>
+    </div>
+
+    <main class="content">
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <header>
+                <div class="title-section">
+                    <h1>AI-Based Stock Market Analysis</h1>
+                    <p>Pattern recognition and automation for data-driven decisions</p>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="tickerInput" placeholder="Enter Ticker (e.g. AAPL, TSLA)" autocomplete="off">
+                    <button id="predictBtn">Predict Now</button>
+                </div>
+            </header>
+
+            <!-- MARKET OVERVIEW SECTION -->
+            <div id="marketOverview" class="market-overview">
+                <!-- MARKET INDICES -->
+                <div class="market-indices-section">
+                    <h3>📈 Market Indices</h3>
+                    <div class="indices-grid" id="indicesGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- TRENDING STOCKS -->
+                <div class="trending-section">
+                    <h3>🔥 Trending Today</h3>
+                    <div class="trending-stocks" id="trendingStocks">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- MARKET SUMMARY -->
+                <div class="market-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">📊</div>
+                        <div class="summary-content">
+                            <div class="summary-label">Market Status</div>
+                            <div class="summary-value" id="marketStatus">Mixed</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🚀</div>
+                        <div class="summary-content">
+                            <div class="summary-label">Today's Best</div>
+                            <div class="summary-value" id="bestPerformer">NVDA</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">📉</div>
+                        <div class="summary-content">
+                            <div class="summary-label">Most Volatile</div>
+                            <div class="summary-value" id="mostVolatile">TSLA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing historical data and running ML models...</p>
+            </div>
+
+            <div id="resultsDashboard" class="dashboard hidden">
+                <!-- STOCK INSIGHTS SECTION VISIBLE FIRST -->
+                <div class="insights-section" id="stockInsightsSection">
+                    <h2>📌 Stock Insights & Fundamentals</h2>
+                    <div class="insights-grid" id="stockInsightsGrid">
+                        <div class="insight-card">
+                            <h3>Company Snapshot</h3>
+                            <div id="companySnapshot">--</div>
+                        </div>
+                        <div class="insight-card">
+                            <h3>Analyst Forecast & Rating</h3>
+                            <div id="analystForecast">--</div>
+                        </div>
+                        <div class="insight-card">
+                            <h3>Dividend & Cash Flow</h3>
+                            <div id="dividendDetails">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Current Price</h3>
+                        <div class="value" id="currentPriceVal">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Predicted Price <small>(Next Day)</small></h3>
+                        <div class="value highlight" id="predictedPriceVal">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Trend</h3>
+                        <div class="value trend" id="trendVal">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Model Confidence</h3>
+                        <div class="value" id="confidenceVal">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Market Sentiment</h3>
+                        <div id="sentimentVal" class="value">--</div>
+                        <div id="headlineVal" class="headline-text">--</div>
+                    </div>
+                </div>
+
+                <div class="explanation-card">
+                    <h3>Model Insight</h3>
+                    <p id="explanationVal">--</p>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container main-chart">
+                        <h3>Price History & Prediction</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAILED STOCK METRICS SECTION -->
+                <div class="detailed-metrics-section">
+                    <h2>Stock Details & Metrics</h2>
+                    <div class="metrics-table-container">
+                        <table class="metrics-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailedMetricsBody">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STOCK INSIGHTS SECTION -->
+                <div class="insights-section" id="stockInsightsSectionBottom">
+                    <h2>📌 Stock Insights & Fundamentals</h2>
+                    <div class="insights-grid" id="stockInsightsGridBottom">
+                        <div class="insight-card">
+                            <h3>Company Snapshot</h3>
+                            <div id="companySnapshotBottom">--</div>
+                        </div>
+                        <div class="insight-card">
+                            <h3>Analyst Forecast & Rating</h3>
+                            <div id="analystForecastBottom">--</div>
+                        </div>
+                        <div class="insight-card">
+                            <h3>Dividend & Cash Flow</h3>
+                            <div id="dividendDetailsBottom">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="addToWatchlistBtn" class="btn-primary">⭐ Add to Watchlist</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- POPULAR STOCKS SECTION -->
+        <section id="popular-stocks" class="section">
+            <div class="section-header">
+                <h2>⭐ Popular Stocks to Analyze</h2>
+                <p>Quick access to popular stocks from different regions</p>
+            </div>
+
+            <div class="stocks-filters">
+                <button class="filter-btn active" data-region="all">All Regions</button>
+                <button class="filter-btn" data-region="us">🇺🇸 US/NASDAQ</button>
+                <button class="filter-btn" data-region="india">🇮🇳 India</button>
+                <button class="filter-btn" data-region="europe">🇪🇺 Europe</button>
+                <button class="filter-btn" data-region="asia">🌏 Asia-Pacific</button>
+            </div>
+
+            <div class="stocks-grid" id="popularStocksGrid">
+                <!-- Dynamically populated with JavaScript -->
+            </div>
+        </section>
+
+        <!-- TIPS SECTION -->
+        <section id="tips" class="section">
+            <div class="section-header">
+                <h2>💡 Beginner's Guide to Stock Investing</h2>
+                <p>Learn the fundamentals before you start investing</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">📚</div>
+                    <h3>Understand the Basics</h3>
+                    <ul>
+                        <li><strong>Stock:</strong> A share of ownership in a company</li>
+                        <li><strong>Ticker:</strong> A unique symbol representing a stock (e.g., AAPL for Apple)</li>
+                        <li><strong>Price:</strong> The current cost per share</li>
+                        <li><strong>Volume:</strong> Number of shares traded in a day</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <h3>Investment Principles</h3>
+                    <ul>
+                        <li><strong>Start Small:</strong> Don't invest money you can't afford to lose</li>
+                        <li><strong>Diversify:</strong> Spread investments across different stocks and sectors</li>
+                        <li><strong>Think Long-term:</strong> Avoid making decisions based on daily fluctuations</li>
+                        <li><strong>Do Your Research:</strong> Understand companies before investing</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">📊</div>
+                    <h3>Reading the Data</h3>
+                    <ul>
+                        <li><strong>Historical Price:</strong> Past performance helps predict trends</li>
+                        <li><strong>Sentiment:</strong> News sentiment indicates market confidence</li>
+                        <li><strong>Trend:</strong> Upward (bullish) or Downward (bearish) direction</li>
+                        <li><strong>Confidence:</strong> Higher % means the prediction is more reliable</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">⚠️</div>
+                    <h3>Risk Management</h3>
+                    <ul>
+                        <li><strong>Set Limits:</strong> Know your profit targets and stop-loss points</li>
+                        <li><strong>Avoid Emotions:</strong> Keep greed and fear out of decisions</li>
+                        <li><strong>Use Tools:</strong> Leverage AI predictions but don't rely solely on them</li>
+                        <li><strong>Stay Informed:</strong> Monitor news and market trends regularly</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🚀</div>
+                    <h3>Getting Started (India)</h3>
+                    <ul>
+                        <li>Open a demat + trading account (Zerodha, Upstox, Groww, Angel One, etc.)</li>
+                        <li>Start with blue-chips (RELIANCE, TCS, HDFC Bank, Infosys, ICICI Bank)</li>
+                        <li>Use this tool to analyze both NSE and BSE symbols, simple suffixes like `.NS` for NSE</li>
+                        <li>Track portfolio performance and monitor quarterly results</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🔍</div>
+                    <h3>Common Mistakes to Avoid</h3>
+                    <ul>
+                        <li>❌ Investing without research</li>
+                        <li>❌ Trading too frequently (high fees)</li>
+                        <li>❌ Following tips without verification</li>
+                        <li>❌ Investing borrowed money (margin trading)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- WATCHLIST SECTION -->
+        <section id="watchlist" class="section">
+            <div class="section-header">
+                <h2>⭐ My Watchlist</h2>
+                <p>Track multiple stocks and compare their performance</p>
+            </div>
+
+            <div id="watchlistEmpty" class="empty-state">
+                <p>No stocks in your watchlist yet. Use the dashboard to analyze stocks and add them here!</p>
+            </div>
+
+            <div id="watchlistContainer" class="watchlist-grid hidden">
+                <!-- Dynamically populated watchlist items -->
+            </div>
+        </section>
+
+        <!-- NEWS & SENTIMENT SECTION -->
+        <section id="news" class="section">
+            <div class="section-header">
+                <h2>📰 News & Sentiment Analysis</h2>
+                <p>Latest news articles with sentiment analysis</p>
+            </div>
+
+            <div class="news-controls">
+                <input type="text" id="newsTickerInput" placeholder="Enter ticker or company name (e.g. AAPL or Apple)" autocomplete="off">
+                <button id="newsBtn">Load News</button>
+            </div>
+
+            <div id="newsLoading" class="hidden">
+                <div class="spinner small"></div>
+                <p>Loading news articles...</p>
+            </div>
+
+            <div id="newsEmpty" class="empty-state">
+                <p>Enter a ticker symbol to see the latest news and sentiment analysis</p>
+            </div>
+
+            <div id="newsResults" class="hidden">
+                <div id="newsSummary" class="news-summary">
+                    <!-- Overall sentiment summary -->
+                </div>
+                <div id="newsArticlesList" class="news-list">
+                    <!-- Individual articles with sentiment -->
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOSSARY & DEFINITIONS SECTION -->
+        <section id="glossary" class="section">
+            <div class="section-header">
+                <h2>📚 Financial Glossary</h2>
+                <p>Learn key financial terms and metrics used in stock analysis</p>
+            </div>
+
+            <div class="glossary-controls">
+                <input type="text" id="glossarySearch" placeholder="Search for a definition..." autocomplete="off">
+            </div>
+
+            <div class="glossary-grid" id="glossaryContainer">
+                <!-- Dynamically populated with JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

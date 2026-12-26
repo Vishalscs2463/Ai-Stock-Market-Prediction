@@ -422,18 +422,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function populateStockInsights(insights, prediction) {
-        const snapshotEls = [
-            document.getElementById('companySnapshot'),
-            document.getElementById('companySnapshotBottom')
-        ].filter(Boolean);
-        const analystEls = [
-            document.getElementById('analystForecast'),
-            document.getElementById('analystForecastBottom')
-        ].filter(Boolean);
-        const dividendEls = [
-            document.getElementById('dividendDetails'),
-            document.getElementById('dividendDetailsBottom')
-        ].filter(Boolean);
+        const snapshotEls = [document.getElementById('companySnapshot')].filter(Boolean);
+        const analystEls = [document.getElementById('analystForecast')].filter(Boolean);
+        const dividendEls = [document.getElementById('dividendDetails')].filter(Boolean);
 
         if (!snapshotEls.length && !analystEls.length && !dividendEls.length) return;
 

@@ -1,9 +1,11 @@
 # AI Stock Predictor
 
+![AI Stock Predictor Dashboard](assets/dashboard.png)
+
+![Stock Insights and Prediction View](assets/stock-analysis.jpg)
+
 ## Overview
 **AI Stock Predictor** is a full-stack web dashboard that analyzes stocks in real time, predicts the next trading day's closing price using Machine Learning, displays company fundamentals and analyst ratings, and scores recent news sentiment. FastAPI serves both the API and the dashboard from a single service, so it runs locally or in the cloud with one URL.
-
-- **Live Website:** `https://ai-stock-predictor-oda3.onrender.com`
 
 ---
 
@@ -62,6 +64,9 @@ flowchart LR
 ## Project Structure
 ```plaintext
 .
+├── assets/
+│   ├── dashboard.png            # Dashboard overview screenshot
+│   └── stock-analysis.jpg       # Stock insights & prediction screenshot
 ├── backend/
 │   ├── main.py                  # FastAPI entry point (serves API + frontend)
 │   └── api/
@@ -84,12 +89,7 @@ flowchart LR
 
 ---
 
-## How to Run 
-
-### Option 1: Open Online (No Setup)
-Just open the **Live Website** link at the top of this README in any browser.
-
-### Option 2: Run Locally
+## How to Run Locally
 Requires **Python 3.10+** (3.12 or 3.13 recommended).
 
 ```bash
@@ -104,6 +104,13 @@ python -m venv .venv
 .venv\Scripts\python.exe -m uvicorn backend.main:app --reload
 ```
 
+*Or with [`uv`](https://docs.astral.sh/uv/) (if `python` is not on your PATH or opens the Microsoft Store):*
+```powershell
+uv venv --python 3.13
+uv pip install -r requirements.txt
+.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
+
 **macOS / Linux:**
 ```bash
 python3 -m venv .venv
@@ -111,7 +118,7 @@ python3 -m venv .venv
 .venv/bin/uvicorn backend.main:app --reload
 ```
 
-Open **`http://127.0.0.1:8000`**, enter a ticker (e.g., `AAPL`, `TSLA`, `MSFT`, `RELIANCE.NS`), and click **Predict Now**.
+Wait until you see `Application startup complete.`, then open **`http://127.0.0.1:8000`**, enter a ticker (e.g., `AAPL`, `TSLA`, `MSFT`, `RELIANCE.NS`), and click **Predict Now**.
 
 ---
 
